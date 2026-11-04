@@ -14,7 +14,7 @@
   <link rel="icon" href="./portfolio.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
   <script>
     try {
       var t = localStorage.getItem("theme");
@@ -32,11 +32,11 @@
       --subtle: #77746d;
       --border: #dfddd6;
       --border-strong: #cbc8bf;
-      --accent: #2f5bd3;
-      --accent-soft: #eef2fc;
-      --code-key: #2f5bd3;
-      --code-str: #1f7a4d;
-      --code-bool: #a1461a;
+      --accent: #38624d;
+      --accent-soft: #eaf1eb;
+      --code-key: #38624d;
+      --code-str: #a65d3d;
+      --code-bool: #38624d;
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
       color-scheme: light;
     }
@@ -49,11 +49,11 @@
       --subtle: #8b8b94;
       --border: #27272a;
       --border-strong: #3a3a40;
-      --accent: #8fa8e8;
-      --accent-soft: #1d2232;
-      --code-key: #8fa8e8;
-      --code-str: #9cc9a8;
-      --code-bool: #e0a37a;
+      --accent: #a4d5b0;
+      --accent-soft: #202a23;
+      --code-key: #a4d5b0;
+      --code-str: #e1a17f;
+      --code-bool: #a4d5b0;
       --shadow: none;
       color-scheme: dark;
     }
@@ -64,12 +64,13 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "DM Sans", "Inter", system-ui, sans-serif;
       font-size: 16px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     a { color: var(--accent); text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
     code { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 0.88em; padding: 1px 5px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
     .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
@@ -83,7 +84,7 @@
     }
     header.nav.scrolled { border-bottom-color: var(--border); }
     .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-    .brand { font-weight: 600; font-size: 16px; color: var(--text); letter-spacing: -0.01em; }
+    .brand { font-weight: 600; font-size: 16px; color: var(--text); }
     .nav-links { display: flex; align-items: center; gap: 4px; font-size: 14px; }
     .nav-links a.link { color: var(--muted); padding: 6px 10px; border-radius: 6px; transition: color 0.15s; }
     .nav-links a.link:hover { color: var(--text); }
@@ -103,7 +104,7 @@
     /* Hero */
     .hero { padding: 80px 0 64px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
     .eyebrow { font-size: 13px; color: var(--subtle); margin: 0 0 16px; }
-    .hero h1 { font-size: clamp(38px, 5.6vw, 54px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 700; }
+    .hero h1 { font-family: "Newsreader", Georgia, serif; font-size: 58px; line-height: 1.02; margin: 0 0 14px; font-weight: 500; }
     .hero .role { font-size: clamp(17px, 2.2vw, 19px); color: var(--muted); margin: 0 0 18px; font-weight: 500; }
     .hero .lead { color: var(--muted); max-width: 540px; margin: 0 0 30px; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -123,7 +124,7 @@
     .socials svg { width: 16px; height: 16px; }
 
     /* Code panel */
-    .code-card { border-radius: 12px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; }
+    .code-card { border-radius: 8px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; }
     .code-head { display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
     .dot { width: 10px; height: 10px; border-radius: 50%; }
     .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
@@ -132,37 +133,41 @@
     .p { color: var(--code-key); } .s { color: var(--code-str); } .k { color: var(--code-bool); }
 
     /* Sections */
-    section.block { padding: 64px 0; border-top: 1px solid var(--border); }
+    main { counter-reset: section; }
+    section.block { padding: 64px 0; border-top: 1px solid var(--border); counter-increment: section; }
     .sec-head { margin-bottom: 32px; }
-    .sec-head h2 { font-size: clamp(24px, 3vw, 28px); letter-spacing: -0.02em; margin: 0; line-height: 1.25; }
+    .sec-head h2 { font-family: "Newsreader", Georgia, serif; font-size: 30px; font-weight: 400; margin: 0; line-height: 1.2; }
+    .sec-head h2::before { content: "0" counter(section) " /"; font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 400; color: var(--accent); vertical-align: 0.35em; margin-right: 12px; }
     .sec-head p { color: var(--muted); margin: 8px 0 0; max-width: 560px; }
 
     /* Experience */
     .job { display: grid; grid-template-columns: 160px 1fr; gap: 8px 32px; }
     .job + .job { margin-top: 40px; padding-top: 40px; border-top: 1px dashed var(--border); }
     .job .when { font-size: 13px; color: var(--subtle); padding-top: 3px; }
-    .job h3 { font-size: 17px; margin: 0; letter-spacing: -0.01em; }
+    .job h3 { font-size: 17px; margin: 0; }
     .job .org { color: var(--muted); font-weight: 500; margin: 2px 0 14px; }
     .job ul { margin: 0; padding-left: 18px; color: var(--muted); }
     .job li { margin: 7px 0; font-size: 15px; }
     .job li::marker { color: var(--subtle); }
 
     /* Projects */
-    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; counter-reset: project; }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      position: relative; counter-increment: project;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
       padding: 24px; display: flex; flex-direction: column; box-shadow: var(--shadow);
       transition: border-color 0.15s ease;
     }
+    .card::before { content: "0" counter(project); position: absolute; top: 26px; right: 24px; font: 12px "JetBrains Mono", ui-monospace, Consolas, monospace; color: var(--subtle); }
     .card:hover { border-color: var(--border-strong); }
-    .card-icon { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; margin-bottom: 16px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .card-icon { width: 36px; height: 36px; border-radius: 6px; display: grid; place-items: center; margin-bottom: 16px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
     .card-icon svg { width: 18px; height: 18px; }
-    .card h3 { font-size: 16px; margin: 0 0 8px; letter-spacing: -0.01em; line-height: 1.4; }
+    .card h3 { font-size: 16px; margin: 0 0 8px; line-height: 1.4; }
     .card p { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; flex: 1; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag {
       font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
-      font-size: 12px; padding: 3px 8px; border-radius: 6px;
+      font-size: 12px; padding: 3px 8px; border-radius: 4px;
       background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
     }
 
@@ -196,6 +201,7 @@
     }
     @media (max-width: 680px) {
       .wrap { padding: 0 16px; }
+      .hero h1 { font-size: 46px; }
       .nav-links a.link { display: none; }
       .projects { grid-template-columns: 1fr; }
       .job, .skills { grid-template-columns: 1fr; }
