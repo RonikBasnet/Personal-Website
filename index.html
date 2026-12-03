@@ -31,7 +31,8 @@
       --muted: #54524d;
       --subtle: #77746d;
       --border: #dfddd6;
-      --border-strong: #cbc8bf;
+      --border-strong: #b8b5ad;
+      --nav-bg: rgba(242, 241, 237, 0.82);
       --accent: #38624d;
       --accent-soft: #eaf1eb;
       --code-key: #38624d;
@@ -48,12 +49,13 @@
       --muted: #a1a1aa;
       --subtle: #8b8b94;
       --border: #27272a;
-      --border-strong: #3a3a40;
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --nav-bg: rgba(17, 17, 19, 0.82);
       --accent: #a4d5b0;
       --accent-soft: #202a23;
-      --code-key: #a4d5b0;
-      --code-str: #e1a17f;
-      --code-bool: #a4d5b0;
+      --code-key: #b5dfc0;
+      --code-str: #efb593;
+      --code-bool: #9de2ad;
       --shadow: none;
       color-scheme: dark;
     }
@@ -68,9 +70,10 @@
       font-size: 16px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 250ms ease, color 250ms ease;
     }
     a { color: var(--accent); text-decoration: none; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
     code { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 0.88em; padding: 1px 5px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
     .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
@@ -78,9 +81,11 @@
     /* Nav */
     header.nav {
       position: sticky; top: 0; z-index: 50;
-      background: var(--bg);
+      background: var(--nav-bg);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 250ms ease;
     }
     header.nav.scrolled { border-bottom-color: var(--border); }
     .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
@@ -97,13 +102,18 @@
     }
     .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
     .icon-btn svg { width: 16px; height: 16px; }
-    .icon-sun { display: none; }
-    :root[data-theme="dark"] .icon-sun { display: block; }
-    :root[data-theme="dark"] .icon-moon { display: none; }
+    #theme-btn { position: relative; }
+    #theme-btn svg { position: absolute; transition: transform 300ms ease, opacity 150ms ease; }
+    .icon-sun { opacity: 0; transform: rotate(-180deg); }
+    :root[data-theme="dark"] .icon-sun { opacity: 1; transform: rotate(0); }
+    :root[data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(180deg); }
 
     /* Hero */
     .hero { padding: 80px 0 64px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
+    .hero > * { min-width: 0; }
     .eyebrow { font-size: 13px; color: var(--subtle); margin: 0 0 16px; }
+    .availability { display: inline-flex; align-items: center; gap: 8px; }
+    .status-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: #22c55e; animation: status-pulse 2.4s ease-out infinite; }
     .hero h1 { font-family: "Newsreader", Georgia, serif; font-size: 58px; line-height: 1.02; margin: 0 0 14px; font-weight: 500; }
     .hero .role { font-size: clamp(17px, 2.2vw, 19px); color: var(--muted); margin: 0 0 18px; font-weight: 500; }
     .hero .lead { color: var(--muted); max-width: 540px; margin: 0 0 30px; }
@@ -118,18 +128,24 @@
     .btn:hover { border-color: var(--border-strong); background: var(--surface-2); }
     .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
     .btn.primary:hover { opacity: 0.88; background: var(--text); }
-    .socials { display: flex; gap: 18px; margin-top: 28px; font-size: 14px; }
+    .socials { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 28px; font-size: 14px; }
     .socials a { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); }
     .socials a:hover { color: var(--text); }
     .socials svg { width: 16px; height: 16px; }
 
     /* Code panel */
-    .code-card { border-radius: 8px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; }
+    .code-card { border-radius: 8px; background: var(--surface); border: 1px solid var(--border); border-top-color: var(--border-strong); box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.16); overflow: hidden; }
+    :root[data-theme="dark"] .code-card { border-top: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4); }
     .code-head { display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
     .dot { width: 10px; height: 10px; border-radius: 50%; }
     .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
     .code-head .file { margin-left: 8px; font-size: 12px; color: var(--subtle); }
+    .copy-btn { margin-left: auto; width: 28px; height: 28px; border-radius: 4px; flex: none; }
+    .copy-control { position: relative; margin-left: auto; }
+    .copy-feedback { position: absolute; top: calc(100% + 6px); right: 0; z-index: 1; padding: 4px 8px; background: var(--text); color: var(--bg); border-radius: 4px; font-size: 12px; white-space: nowrap; pointer-events: none; }
+    .copy-feedback:empty { display: none; }
     pre.code { margin: 0; padding: 18px 20px 20px; font-size: 13px; line-height: 1.75; overflow-x: auto; color: var(--muted); }
+    .terminal-cursor::after { content: "_"; color: var(--accent); animation: blink 1.2s steps(2, start) infinite; }
     .p { color: var(--code-key); } .s { color: var(--code-str); } .k { color: var(--code-bool); }
 
     /* Sections */
@@ -148,6 +164,7 @@
     .job .org { color: var(--muted); font-weight: 500; margin: 2px 0 14px; }
     .job ul { margin: 0; padding-left: 18px; color: var(--muted); }
     .job li { margin: 7px 0; font-size: 15px; }
+    .job li strong { color: var(--text); font-weight: 600; }
     .job li::marker { color: var(--subtle); }
 
     /* Projects */
@@ -156,14 +173,25 @@
       position: relative; counter-increment: project;
       background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
       padding: 24px; display: flex; flex-direction: column; box-shadow: var(--shadow);
-      transition: border-color 0.15s ease;
+      transition: border-color 150ms ease, transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .card::before { content: "0" counter(project); position: absolute; top: 26px; right: 24px; font: 12px "JetBrains Mono", ui-monospace, Consolas, monospace; color: var(--subtle); }
-    .card:hover { border-color: var(--border-strong); }
+    .card:hover, .card:focus-within { border-color: var(--border-strong); }
+    @media (hover: hover) {
+      .card.reveal.in:hover { transform: translateY(-4px); }
+      .card:hover .project-arrow { transform: translate(2px, -2px); }
+    }
     .card-icon { width: 36px; height: 36px; border-radius: 6px; display: grid; place-items: center; margin-bottom: 16px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
     .card-icon svg { width: 18px; height: 18px; }
     .card h3 { font-size: 16px; margin: 0 0 8px; line-height: 1.4; }
     .card p { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; flex: 1; }
+    .project-details { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .project-details summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; font-size: 13px; color: var(--accent); }
+    .project-details summary::-webkit-details-marker { display: none; }
+    .project-arrow { display: inline-block; flex: none; transition: transform 150ms ease; }
+    .project-details[open] .project-arrow { transform: rotate(90deg); }
+    .project-details p { margin: 12px 0 0; font-size: 13px; }
+    .project-status { display: block; margin-top: 10px; font-size: 11px; color: var(--subtle); }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag {
       font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -175,6 +203,8 @@
     .skills { display: grid; grid-template-columns: 200px 1fr; gap: 18px 32px; margin: 0; }
     .skills dt { font-weight: 600; font-size: 14.5px; padding-top: 2px; }
     .skills dd { margin: 0; }
+    .skills .tag { transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+    .skills .tag:hover { background: var(--accent-soft); color: var(--text); border-color: var(--border-strong); }
 
     /* Education */
     .edu-item { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -193,8 +223,18 @@
     footer a:hover { color: var(--text); }
 
     /* Subtle reveal */
-    .js .reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease; }
     .js .reveal.in { opacity: 1; transform: none; }
+    .js .hero-copy > *, .js .hero .code-card { animation: hero-enter 650ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .js .hero-copy > :nth-child(2) { animation-delay: 100ms; }
+    .js .hero-copy > :nth-child(3) { animation-delay: 200ms; }
+    .js .hero-copy > :nth-child(4) { animation-delay: 300ms; }
+    .js .hero-copy > :nth-child(5) { animation-delay: 400ms; }
+    .js .hero-copy > :nth-child(6) { animation-delay: 500ms; }
+    .js .hero .code-card { animation-delay: 600ms; }
+    @keyframes hero-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes blink { to { visibility: hidden; } }
+    @keyframes status-pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.3); } 70%, 100% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); } }
 
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; }
@@ -209,11 +249,15 @@
       .skills dd { margin-bottom: 8px; }
       section.block { padding: 52px 0; }
       pre.code { font-size: 12px; }
+      .contact .btn { max-width: 100%; overflow-wrap: anywhere; min-width: 0; }
+      .btn svg { flex: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
       .js .reveal { opacity: 1; transform: none; }
+      .card.reveal.in:hover { transform: none; }
+      .card:hover .project-arrow { transform: none; }
     }
   </style>
 </head>
@@ -240,8 +284,8 @@
 
       <!-- Hero -->
       <section class="hero">
-        <div>
-          <p class="eyebrow mono">Ilam, Nepal · Open to backend roles</p>
+        <div class="hero-copy">
+          <p class="eyebrow mono">Ilam, Nepal · <span class="availability"><span class="status-dot" aria-hidden="true"></span>Open to backend roles</span></p>
           <h1>Ronik Basnet</h1>
           <p class="role">Backend Developer · API Development &amp; Integration</p>
           <p class="lead">
@@ -275,9 +319,17 @@
           </div>
         </div>
 
-        <div class="code-card" aria-hidden="true">
-          <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="file mono">developer.json</span></div>
-<pre class="code mono">{
+        <div class="code-card">
+          <div class="code-head">
+            <span class="dot r" aria-hidden="true"></span><span class="dot y" aria-hidden="true"></span><span class="dot g" aria-hidden="true"></span><span class="file mono">developer.json</span>
+            <div class="copy-control">
+              <button class="icon-btn copy-btn" id="copy-json" type="button" aria-label="Copy JSON" title="Copy JSON">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </button>
+              <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+<pre class="code mono" id="developer-json" aria-label="Developer profile JSON">{
   <span class="p">"name"</span>: <span class="s">"Ronik Basnet"</span>,
   <span class="p">"role"</span>: <span class="s">"Backend Developer"</span>,
   <span class="p">"location"</span>: <span class="s">"Ilam, Nepal"</span>,
@@ -290,7 +342,7 @@
     <span class="s">"REST APIs"</span>, <span class="s">"Security"</span>,
     <span class="s">"Multi-tenant data"</span>
   ],
-  <span class="p">"available"</span>: <span class="k">true</span>
+  <span class="p">"available"</span>: <span class="k">true</span><span class="terminal-cursor" aria-hidden="true"></span>
 }</pre>
         </div>
       </section>
@@ -305,12 +357,12 @@
             <h3>Software Developer / Database Developer</h3>
             <p class="org">ITBridge Nepal</p>
             <ul>
-              <li>Modernized <strong>Finman</strong>, a multi-tenant financial and inventory system, by migrating VB6/ADODB business logic into SQL Server stored procedures across Purchase, Sales, Stock Transfer and Pass Mod modules.</li>
-              <li>Designed a 3-tier multi-tenant architecture with authentication, a client-routing wrapper layer and client-specific databases.</li>
-              <li>Built a dynamic wrapper-procedure pattern that routes calls to the correct client database via <code>@ClientId</code>, simplifying integration and maintenance.</li>
-              <li>Implemented VAT/GST, excise, multi-level discounts, round-off and atomic stock updates.</li>
-              <li>Ensured transactional integrity and mapped transactions to double-entry accounting for Nepal IRD/VAT compliance.</li>
-              <li>Prepared print datasets for Crystal Reports: A4/A5 invoices, gate passes and batch reports.</li>
+              <li><strong>VB6/ADODB Migration:</strong> Modernized Finman, a multi-tenant financial and inventory system, by migrating business logic into SQL Server stored procedures across Purchase, Sales, Stock Transfer and Pass Mod modules.</li>
+              <li><strong>Multi-Tenant Architecture:</strong> Designed a 3-tier system with authentication, a client-routing wrapper layer and client-specific databases.</li>
+              <li><strong>Dynamic Wrapper Procedures:</strong> Built a pattern that routes calls to the correct client database via <code>@ClientId</code>, simplifying integration and maintenance.</li>
+              <li><strong>Atomic Stock Updates:</strong> Implemented VAT/GST, excise, multi-level discounts, round-off and atomic stock updates.</li>
+              <li><strong>Nepal IRD/VAT Compliance:</strong> Ensured transactional integrity and mapped transactions to double-entry accounting.</li>
+              <li><strong>Reporting Datasets:</strong> Prepared Crystal Reports datasets for A4/A5 invoices, gate passes and batch reports.</li>
             </ul>
           </div>
         </article>
@@ -341,24 +393,44 @@
             <h3>Guthi Sansthan Approval &amp; Land Record System</h3>
             <p>Secure authentication and fine-grained RBAC for departmental approval hierarchies and land record workflows. JWT lifecycle management, session tracking and password hashing, with audit tables and SQL Server triggers keeping an immutable history of approvals and record changes.</p>
             <div class="tags"><span class="tag">ASP.NET Core</span><span class="tag">JWT</span><span class="tag">RBAC</span><span class="tag">SQL Server</span></div>
+            <details class="project-details">
+              <summary>Architecture notes <span class="project-arrow" aria-hidden="true">↗</span></summary>
+              <p>JWT and session tracking handle authentication; RBAC models departmental approvals. Audit tables and SQL Server triggers preserve record-change history.</p>
+            </details>
+            <span class="project-status mono">Internal system · No public repository</span>
           </article>
           <article class="card reveal">
             <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             <h3>Kalpabriksha Nepal Portal</h3>
             <p>Central platform with automated membership workflows, volunteer onboarding, dynamic role permissions and secure REST APIs. Profile verification, event attendance, engagement reporting, email notifications and admin filtering.</p>
             <div class="tags"><span class="tag">REST APIs</span><span class="tag">Node.js</span><span class="tag">Migrations</span></div>
+            <details class="project-details">
+              <summary>Architecture notes <span class="project-arrow" aria-hidden="true">↗</span></summary>
+              <p>Secure REST APIs connect membership and volunteer workflows with role permissions, verification, notifications and engagement reporting.</p>
+            </details>
+            <span class="project-status mono">Project overview · Repository not linked</span>
           </article>
           <article class="card reveal">
             <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div>
             <h3>Finman Web App</h3>
             <p>Interactive Scrum board with drag-and-drop task progression, sprint scheduling and team workflow management. SignalR WebSockets power real-time group chat, presence and push notifications.</p>
             <div class="tags"><span class="tag">.NET</span><span class="tag">SignalR</span><span class="tag">WebSockets</span></div>
+            <details class="project-details">
+              <summary>Architecture notes <span class="project-arrow" aria-hidden="true">↗</span></summary>
+              <p>SignalR WebSockets support group chat, presence and push notifications alongside the Scrum board and sprint scheduling workflows.</p>
+            </details>
+            <span class="project-status mono">Internal system · No public repository</span>
           </article>
           <article class="card reveal">
             <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 15h4"/><path d="M15 9.5a3 3 0 0 1 0 5M17.5 8a5.5 5.5 0 0 1 0 8"/></svg></div>
             <h3>Digital Card: NFC Identification &amp; Access</h3>
             <p>Contactless card system mapping physical UID tags to encrypted cloud profiles for institutional access, attendance and record lookup. Handles reader events, edge hardware communication and database routing for multi-entity ID verification.</p>
             <div class="tags"><span class="tag">NFC</span><span class="tag">Encryption</span><span class="tag">Hardware I/O</span></div>
+            <details class="project-details">
+              <summary>Architecture notes <span class="project-arrow" aria-hidden="true">↗</span></summary>
+              <p>Reader events connect physical UID tags to encrypted cloud profiles. Edge communication and database routing support multi-entity identification.</p>
+            </details>
+            <span class="project-status mono">Project overview · Repository not linked</span>
           </article>
         </div>
       </section>
@@ -446,10 +518,42 @@
       var root = document.documentElement;
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      document.getElementById("theme-btn").addEventListener("click", function () {
+      var themeButton = document.getElementById("theme-btn");
+      function updateThemeLabel() {
+        var label = root.getAttribute("data-theme") === "dark" ? "Switch to light mode" : "Switch to dark mode";
+        themeButton.setAttribute("aria-label", label);
+        themeButton.title = label;
+      }
+      updateThemeLabel();
+      themeButton.addEventListener("click", function () {
         var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
+        updateThemeLabel();
         try { localStorage.setItem("theme", next); } catch (e) {}
+      });
+
+      var copyButton = document.getElementById("copy-json");
+      var copyFeedback = document.getElementById("copy-feedback");
+      var copyTimeout;
+      copyButton.addEventListener("click", async function () {
+        clearTimeout(copyTimeout);
+        copyButton.disabled = true;
+        try {
+          var json = document.getElementById("developer-json").textContent;
+          JSON.parse(json);
+          await navigator.clipboard.writeText(json);
+          copyFeedback.textContent = "Copied!";
+        } catch (error) {
+          copyFeedback.textContent = "Copy unavailable";
+          var selection = window.getSelection();
+          var range = document.createRange();
+          range.selectNodeContents(document.getElementById("developer-json"));
+          selection.removeAllRanges();
+          selection.addRange(range);
+        } finally {
+          copyButton.disabled = false;
+          copyTimeout = setTimeout(function () { copyFeedback.textContent = ""; }, 2500);
+        }
       });
 
       var nav = document.getElementById("nav");
